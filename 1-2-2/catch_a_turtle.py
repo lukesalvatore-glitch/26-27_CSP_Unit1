@@ -15,7 +15,9 @@ font_setup = ("Arial", 20, "normal")
 timer = 45
 counter_interval = 1000 #1000 is 1 second
 timer_up = False
+
 sizes = [0.5, 1, 1.5, 2, 2.5,3, 3.5, 4, 4.5, 5, 5.5, 6 ]
+
 leaderboard_file_name = "a122_leaderboard.txt"
 player_name = input ("what is your name?")
 
@@ -66,6 +68,7 @@ def countdown():
   if timer <= 0:
     counter.write("Time's Up", font=font_setup)
     timer_up = True
+    manage_leaderboard()
   else:
     counter.write("Timer: " + str(timer), font=font_setup)
     timer -= 1
@@ -83,6 +86,23 @@ def spot_clicked(x, y):
         update_score()
     else:
         spot.hideturtle()
+
+def manage_leaderboard():
+    global score
+    global spot
+
+    # Get The Names and Scores from the leaderboard file
+    leader_names_list = lb.get_names(leaderboard_file_name)
+    leader_scores_list = lb.get_scores(leaderboard_file_name)
+
+
+    # Show The Leaderboard With or Without The Current Player
+    if (len(leader_scores_list) < 5 or score >= leader_scores_list[4]):
+        lb.update_leaderboard(leaderboard_file_name, leader_names_list, leader_scores_list, player_name, score)
+        lb.draw_leaderboard(True, leader_names_list, leader_scores_list, spot, score)
+    else:
+        lb.draw_leaderboard(False, leader_names_list, leader_scores_list, spot, score)
+
 
 #-----events----------------
 spot.onclick(spot_clicked)
