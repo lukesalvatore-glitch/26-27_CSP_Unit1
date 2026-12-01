@@ -12,7 +12,7 @@ spot_shape = "circle"
 spot_size = 2
 score = 0
 font_setup = ("Arial", 20, "normal")
-timer = 45
+timer = 2
 counter_interval = 1000 #1000 is 1 second
 timer_up = False
 

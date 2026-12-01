@@ -18,7 +18,7 @@ painter.begin_fill()
 painter.goto(5,-45)
 painter.pendown()
 
-# draw a semi-circle
+
 
 
 painter.circle(180,365)
