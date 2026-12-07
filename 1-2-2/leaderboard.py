@@ -28,7 +28,7 @@ def get_names(file_name):
     leaderboard_file.close()
 
     #  TODO 6: return the names list in place of the empty list
-    return []
+    return names
 
 
 # return scores from the leaderboard file
@@ -56,37 +56,38 @@ def get_scores(file_name):
     leaderboard_file.close()
 
     # TODO 7: return the scores in place of the empty list
-    return []
+    return scores
 
 
 # update leaderboard by inserting the current player and score to the list at the correct position
 def update_leaderboard(file_name, leader_names, leader_scores, player_name, player_score):
     index = 0
     # TODO 8: loop through all the scores in the existing leaderboard list
-    '''
-    for   :
+
+
+    for index in range(len(leader_names)):
       # TODO 9: check if this is the position to insert new score at
-      if ():
+      if (player_score >= leader_scores[index]):
         break
       else:
         index = index + 1
-    '''
+
 
     # TODO 10: insert new player and score
-
+    leader_names.insert(index, player_name)
+    leader_scores.insert(index, player_score)
     # TODO 11: keep both lists at 5 elements only (top 5 players)
-
+    leader_names.pop()
+    leader_scores.pop()
     # TODO 12: store the latest leaderboard back in the file
-
-    '''
-    leaderboard_file = open(file_name, "w")  # this mode opens the file and erases its contents for a fresh start
+    leaderboard_file = open(file_name, "w")
 
     # TODO 13 loop through all the leaderboard elements and write them to the the file
-    for   :
+    for index in range(len(leader_names)):
       leaderboard_file.write(leader_names[index] + "," + str(leader_scores[index]) + "\n")
 
     leaderboard_file.close()
-     '''
+
 
 
 # draw leaderboard and display a message to player
@@ -113,10 +114,11 @@ def draw_leaderboard(high_scorer, leader_names, leader_scores, turtle_object, pl
     turtle_object.pendown()
 
     # TODO 14: display message about player making/not making leaderboard
-    '''
-      turtle_object.write("Congratulations!\nYou made the leaderboard!", font=font_setup)
-      turtle_object.write("Sorry!\nYou didn't make the leaderboard.\nMaybe next time!", font=font_setup)
-    '''
+    if (player_score >= leader_scores[4]):
+        turtle_object.write("Congratulations!\nYou made the leaderboard!", font=font_setup)
+    else:
+        turtle_object.write("Sorry!\nYou didn't make the leaderboard.\nMaybe next time!", font=font_setup)
+
 
     # move turtle to a new line
     turtle_object.penup()
@@ -124,8 +126,19 @@ def draw_leaderboard(high_scorer, leader_names, leader_scores, turtle_object, pl
     turtle_object.pendown()
 
     # TODO 15: Display a gold/silver/bronze message if player earned a gold/silver/or bronze medal; display nothing if no medal
-    '''
-      turtle_object.write("You earned a gold medal!", font=font_setup)
-      turtle_object.write("You earned a silver medal!", font=font_setup)
-      turtle_object.write("You earned a bronze medal!", font=font_setup)
-    '''
+    global gold_score
+    global silver_score
+    global bronze_score
+    if (player_score >= gold_score):
+        turtle_object.write("You earned a gold medal!", font=font_setup)
+    elif (player_score >= silver_score):
+        turtle_object.write("You earned a silver medal!", font=font_setup)
+    elif (player_score >= bronze_score):
+        turtle_object.write("You earned a bronze medal!", font=font_setup)
+    else:
+        turtle_object.write("You Suck!", font=font_setup)
+
+
+
+
+
