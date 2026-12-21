@@ -43,27 +43,18 @@ for steps in range(num_walls):
         # If the door is first
         if door_start < barrier_start:
             # Draw the door
-            draw_door(door_start - barrier_start)
-
-            # Barrier Start Past the door
-            maze_drawer.forward(barrier_start - door_start - (increment *2))
+            draw_door(door_start)
 
             # Draw the Barrier
-            draw_barrier(barrier_start)
+            draw_barrier(barrier_start - door_start - (increment *2))
 
             # Draw the rest of the wall
             maze_drawer.forward(wall_length - barrier_start)
 
         # Barrier comes first
         else:
-            # Draw to the start of the barrier
-            maze_drawer.forward(barrier_start)
-
             # Draw the barrier
-            draw_barrier()
-
-            # Draw to door start
-            maze_drawer.forward(door_start - barrier_start)
+            draw_barrier(barrier_start)
 
             # Draw the door
             draw_door(door_start - barrier_start)
