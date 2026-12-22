@@ -2,28 +2,68 @@ import turtle as trtl
 import random as rand
 
 # Setup Turtles
-maze_drawer = trtl.Turtle()
-maze_drawer.left(90)
-maze_drawer.pensize(5)
+painter = trtl.Turtle()
+painter.left(90)
+painter.pensize(5)
+painter.speed(0)
+
+maze_runner = trtl.Turtle()
+maze_runner.penup()
+maze_runner.goto(-10,-10)
+
+font_setup = ("Arial",20, "normal")
+counter =  trtl.Turtle()
+timer = 15
+counter_interval = 1000   #1000 represents 1 second
+timer_up = False
+counter.penup()
+counter.hideturtle()
+counter.goto(-200, 200)
 
 # Defaults
 num_walls = 25
 wall_length = 15
 increment = 15
 
+
 # Functions
 def draw_door(distance):
-    maze_drawer.forward(distance)
-    maze_drawer.penup()
-    maze_drawer.forward(increment * 2)
-    maze_drawer.pendown()
+    painter.forward(distance)
+    painter.penup()
+    painter.forward(increment * 2)
+    painter.pendown()
 
 def draw_barrier(distance):
-    maze_drawer.forward(distance)
-    maze_drawer.left(90)
-    maze_drawer.forward(increment * 2)
-    maze_drawer.backward(increment * 2)
-    maze_drawer.right(90)
+    painter.forward(distance)
+    painter.left(90)
+    painter.forward(increment * 2)
+    painter.backward(increment * 2)
+    painter.right(90)
+
+def up():
+    maze_runner.setheading(90)
+    maze_runner.forward(10)
+def down():
+    maze_runner.setheading(270)
+    maze_runner.forward(10)
+def left():
+    maze_runner.setheading(180)
+    maze_runner.forward(10)
+
+def right():
+    maze_runner.setheading(0)
+    maze_runner.forward(10)
+
+def countdown():
+    global timer, timer_up
+    counter.clear()
+    if timer <= 0:
+        counter.write("Time's Up", font=font_setup)
+        timer_up = True
+    else:
+        counter.write("Timer: " + str(timer), font=font_setup)
+        timer -= 1
+        counter.getscreen().ontimer(countdown, counter_interval)
 
 for steps in range(num_walls):
     # increment wall-length
@@ -46,10 +86,10 @@ for steps in range(num_walls):
             draw_door(door_start)
 
             # Draw the Barrier
-            draw_barrier(barrier_start - door_start - (increment *2))
+            draw_barrier(barrier_start - door_start - (increment * 2))
 
             # Draw the rest of the wall
-            maze_drawer.forward(wall_length - barrier_start)
+            painter.forward(wall_length - barrier_start)
 
         # Barrier comes first
         else:
@@ -60,17 +100,25 @@ for steps in range(num_walls):
             draw_door(door_start - barrier_start)
 
             # Draw rest of the wall
-            maze_drawer.forward(wall_length - door_start - increment * 2)
+            painter.forward(wall_length - door_start - increment * 2)
 
     else:
-        maze_drawer.forward(wall_length)
+        painter.forward(wall_length)
 
-    # Turn maze_drawer left for next wall
-    maze_drawer.left(90)
 
-maze_drawer.hideturtle()
+
+    # Turn painter left for next wall
+    painter.left(90)
+
+painter.hideturtle()
 
 wn = trtl.Screen()
-wn.mainloop()
+wn.listen()
+wn.ontimer(countdown, counter_interval)
+wn.onkeypress(up,"w")
+wn.onkeypress(down, "s")
+wn.onkeypress(left, "a")
+wn.onkeypress(right, "d")
 
+wn.mainloop()
 
